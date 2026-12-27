@@ -1,46 +1,35 @@
-# Report, lab 35
+# Report, lab 30
 
-**Name: Sobar Danil**
-**Group: PO 25-Z**
+**Name:** Sobar Danil
+**Group:** PO 25-Z
 
 ## Links
 
-- My `ci` PR (with the red and the green check): https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab35-Danil-ai-sys/pull/1
-- My `v1.1` PR: https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab35-Danil-ai-sys/pull/2
-- Release v1.1.0: https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab35-Danil-ai-sys/releases/tag/v1.1.0
-- My live address: https://danil-lab34-api.onrender.com
+- My `web` PR:
+- My page on Render: `https://danil-lab34-api.onrender.com/web/`
 
-## Red and green
+## In the browser
 
-Which test failed when `/health` said `"fine"`? Copy its name and the `assert` line from the GitHub log:
-
-tests/test_1_basics.py::test_health
-assert r.json()["status"] == "ok"
-AssertionError: assert 'fine' == 'ok'
-
-How many seconds did the green run take on GitHub?
-
-54 s
-
-## The gate
-
-| # | What happened | `/health` version | `/health` commit |
-|---|---|---|---|
-| 1 | After lab 34 code arrived here | — | d7107b9 |
-| 2 | After the `v1.1` PR was merged | 1.1.0 | 8cca1b8 |
-| 3 | After the rollback | — | e379980 |
-| 1 | After lab 34 code arrived here | — | e379980 (d7107b9 was not deployed) |
+| # | What | What you saw |
+|---|---|---|
+| 1 | Log in: the status of `token` in **Network** | |
+| 2 | Wrong password: the message on the page | |
+| 3 | An item titled `<b>hi</b>`: how does it look in the list? | |
+| 4 | Two windows on one item: "Watching now" | |
+| 5 | Live Server page before part E: the Console error, first 10 words | |
+| 6 | After part E: the method of the request just before the GET of your items list | |
+| 7 | On your phone: did an action from the computer appear? | |
 
 ## Questions
 
-You merge a PR whose tests are red on `main`. What does Render do, and what do users see? Two sentences.
+Why does the page send the history with `fetch` but new actions over the WebSocket? Two sentences.
 
-Render does not deploy that commit, because the tests on GitHub failed. Users keep using the last good version, which stays online.
+The history is needed once, so one request with one answer is enough. New actions can come at any moment, and the WebSocket lets the server send them to everyone at once without the page asking again and again.
 
-Your v1.2.0 removes the `bio` field from the users table with a migration, and then you roll back to v1.1.0. What breaks, and why? Two sentences.
+Bruno can call your API from any computer without CORS. So what does CORS protect, and whom? Two sentences.
 
-The v1.1.0 code still expects the `bio` column, so requests that read or write users fail with a 500 error. A rollback changes only the code, not the database, so the column stays removed.
+CORS protects the users of a browser: a page from another address cannot read the answers of my API unless the server allows that address. It does not protect the API from Bruno or curl, which is the job of tokens, owner checks and rate limits.
 
-Next fix to your API: which number of the version changes, and why? (bug fix / new route / a field renamed)
+A classmate says: "Let's use innerHTML, it's shorter." What would a user with the name `<img src=x onerror=...>` be able to do? One sentence.
 
-A bug fix changes PATCH (1.1.1), because nothing new is added and old clients work as before.
+Their JavaScript would run in the browser of everyone who sees the name, and it could steal the token from `sessionStorage`.

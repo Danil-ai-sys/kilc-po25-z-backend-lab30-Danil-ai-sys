@@ -1,10 +1,13 @@
 import os
 import time
+from pathlib import Path
 from uuid import uuid4
 
 import redis
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
 from app.cache import cache
@@ -66,6 +69,16 @@ for router in (auth.router, users.router, lots.router, bids.router, live.router)
     app.include_router(router, prefix=API)
     app.include_router(router, include_in_schema=False)      # old addresses keep working for old clients
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,      # only these pages may read our answers in a browser
+    allow_methods=["*"],
+    allow_headers=["*"],                      # Authorization and Content-Type
+)
+
+WEB = Path(__file__).resolve().parent.parent / "web"
+app.mount("/web", StaticFiles(directory=WEB, html=True), name="web")   # the web client: /web/
+
 
 @app.get("/", include_in_schema=False)
 def root():
@@ -75,7 +88,7 @@ def root():
 
 @app.get("/health", tags=["health"])
 def health() -> dict:
-    """200 while the server runs. `redis` says if the cache answers. Render and uptime checkers use it."""
+    """200 while the server runs. `redis` says if the cache answers. Render and uptime checkers call it."""
     try:
         cache.ping()
         redis_state = "ok"
