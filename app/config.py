@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     login_attempts: int = 5               # failed logins per minute for one name from one address
     actions_per_minute: int = 30          # new actions per minute for one user
 
+    cors_origins: list[str] = ["http://127.0.0.1:5500", "http://localhost:5500"]   # pages on other addresses that may call the API
+
     redis_url: str = ""                   # empty: fakeredis inside the process
     cache_seconds: int = 60               # how long a cached answer lives
 

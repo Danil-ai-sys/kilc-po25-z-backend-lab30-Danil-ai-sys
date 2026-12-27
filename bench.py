@@ -1,4 +1,3 @@
-
 """Measure search and pages on a big database. You do not need to change this file.
 
 Run from the repo root:  python bench.py
