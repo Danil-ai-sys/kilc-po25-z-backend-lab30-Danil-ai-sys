@@ -12,13 +12,13 @@
 
 | # | What | What you saw |
 |---|---|---|
-| 1 | Log in: the status of `token` in **Network** | |
-| 2 | Wrong password: the message on the page | |
-| 3 | An item titled `<b>hi</b>`: how does it look in the list? | |
-| 4 | Two windows on one item: "Watching now" | |
-| 5 | Live Server page before part E: the Console error, first 10 words | |
-| 6 | After part E: the method of the request just before the GET of your items list | |
-| 7 | On your phone: did an action from the computer appear? | |
+| 1 | Log in: the status of `token` in **Network** | 200 |
+| 2 | Wrong password: the message on the page | 401: Wrong name or password |
+| 3 | An item titled `<b>hi</b>`: how does it look in the list? | As plain text `<b>hi</b>`, not bold |
+| 4 | Two windows on one item: "Watching now" | Watching now: 2 |
+| 5 | Live Server page before part E: the Console error, first 10 words | Access to fetch at 'http://127.0.0.1:8000/api/v1/users' from origin 'http://127.0.0.1:5500' has been |
+| 6 | After part E: the method of the request just before the GET of your items list | OPTIONS |
+| 7 | On your phone: did an action from the computer appear? | Yes, it appeared at once |
 
 ## Questions
 
