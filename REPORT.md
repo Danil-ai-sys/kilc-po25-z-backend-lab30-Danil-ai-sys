@@ -1,11 +1,11 @@
 # Report, lab 30
 
-**Name:** Sobar Danil
-**Group:** PO 25-Z
+**Name: Sobar Danil**
+**Group: PO 25-Z**
 
 ## Links
 
-- My `web` PR:
+- My `web` PR: https://github.com/Danil-ai-sys/kilc-po25-z-backend-lab30-Danil-ai-sys/pull/1
 - My page on Render: `https://danil-lab34-api.onrender.com/web/`
 
 ## In the browser
